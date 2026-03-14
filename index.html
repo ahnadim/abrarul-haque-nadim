@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abrarul Haque Nadim — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0b0e1a; --bg2: #111627; --bg3: #181f35;
+      --accent: #c9a84c; --accent2: #e8c97a;
+      --text: #e8e6df; --muted: #8a8fa8;
+      --border: rgba(201,168,76,0.18);
+    }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+    .site-wrapper { max-width: 900px; margin: 0 auto; padding: 0 1.5rem 4rem; }
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 0; border-bottom: 0.5px solid var(--border); margin-bottom: 3.5rem; }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--accent); letter-spacing: 0.04em; }
+    .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+    .nav-links a { font-size: 13px; color: var(--muted); text-decoration: none; letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--accent); }
+    .hero { display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: start; margin-bottom: 5rem; }
+    .hero-tag { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; display: flex; align-items: center; gap: 8px; }
+    .hero-tag::before { content: ''; display: block; width: 28px; height: 1px; background: var(--accent); }
+    .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 700; line-height: 1.15; color: var(--text); margin-bottom: 1rem; }
+    .hero h1 span { color: var(--accent); }
+    .hero-subtitle { font-size: 15px; color: var(--muted); max-width: 480px; margin-bottom: 2rem; line-height: 1.8; }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-primary { padding: 10px 24px; background: var(--accent); color: #0b0e1a; border: none; border-radius: 2px; font-size: 13px; font-weight: 500; font-family: 'DM Sans', sans-serif; letter-spacing: 0.05em; cursor: pointer; transition: background 0.2s, transform 0.15s; text-decoration: none; display: inline-block; }
+    .btn-primary:hover { background: var(--accent2); transform: translateY(-1px); }
+    .btn-outline { padding: 10px 24px; background: transparent; color: var(--accent); border: 0.5px solid var(--accent); border-radius: 2px; font-size: 13px; font-family: 'DM Sans', sans-serif; letter-spacing: 0.05em; cursor: pointer; transition: background 0.2s; text-decoration: none; display: inline-block; }
+    .btn-outline:hover { background: rgba(201,168,76,0.08); }
+    .hero-avatar { width: 110px; height: 110px; border-radius: 2px; border: 1px solid var(--border); background: var(--bg3); display: flex; align-items: center; justify-content: center; flex-direction: column; flex-shrink: 0; }
+    .avatar-initials { font-family: 'Playfair Display', serif; font-size: 32px; color: var(--accent); line-height: 1; }
+    .avatar-sub { font-size: 10px; color: var(--muted); letter-spacing: 0.08em; margin-top: 4px; }
+    .stats-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 0.5px solid var(--border); border-radius: 2px; margin-bottom: 5rem; overflow: hidden; }
+    .stat-item { background: var(--bg2); padding: 1.2rem 1.5rem; text-align: center; }
+    .stat-num { font-family: 'Playfair Display', serif; font-size: 28px; color: var(--accent); display: block; line-height: 1; margin-bottom: 4px; }
+    .stat-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+    section { margin-bottom: 4.5rem; }
+    .section-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem; }
+    .section-header h2 { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 400; color: var(--text); }
+    .section-line { flex: 1; height: 0.5px; background: var(--border); }
+    .section-num { font-size: 11px; color: var(--accent); letter-spacing: 0.1em; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .about-card { background: var(--bg2); border: 0.5px solid var(--border); border-radius: 2px; padding: 1.4rem 1.6rem; }
+    .about-card-label { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem; }
+    .about-card-value { font-size: 14px; color: var(--text); line-height: 1.6; }
+    .about-bio { grid-column: 1 / -1; background: var(--bg2); border: 0.5px solid var(--border); border-left: 2px solid var(--accent); border-radius: 0 2px 2px 0; padding: 1.4rem 1.6rem; font-size: 14px; color: var(--muted); line-height: 1.9; }
+    .timeline { position: relative; }
+    .timeline::before { content: ''; position: absolute; left: 10px; top: 8px; bottom: 0; width: 0.5px; background: var(--border); }
+    .timeline-item { padding-left: 3rem; position: relative; margin-bottom: 2rem; }
+    .timeline-dot { position: absolute; left: 6px; top: 8px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); border: 1.5px solid var(--bg); }
+    .timeline-card { background: var(--bg2); border: 0.5px solid var(--border); border-radius: 2px; padding: 1.3rem 1.5rem; transition: border-color 0.2s; }
+    .timeline-card:hover { border-color: rgba(201,168,76,0.4); }
+    .timeline-meta { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
+    .timeline-title { font-size: 15px; font-weight: 500; color: var(--text); }
+    .timeline-duration { font-size: 11px; color: var(--accent); background: rgba(201,168,76,0.1); padding: 2px 10px; border-radius: 20px; letter-spacing: 0.06em; white-space: nowrap; }
+    .timeline-org { font-size: 12px; color: var(--accent); margin-bottom: 8px; letter-spacing: 0.02em; }
+    .timeline-loc { font-size: 11px; color: var(--muted); margin-bottom: 8px; }
+    .timeline-desc { font-size: 13px; color: var(--muted); line-height: 1.75; }
+    .timeline-desc ul { padding-left: 1.1rem; }
+    .timeline-desc li { margin-bottom: 4px; }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+    .skill-item { background: var(--bg2); border: 0.5px solid var(--border); border-radius: 2px; padding: 12px 16px; display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text); transition: border-color 0.2s, background 0.2s; }
+    .skill-item:hover { border-color: rgba(201,168,76,0.4); background: var(--bg3); }
+    .skill-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 2rem; }
+    .contact-item { background: var(--bg2); border: 0.5px solid var(--border); border-radius: 2px; padding: 1.1rem 1.3rem; display: flex; gap: 12px; align-items: flex-start; }
+    .contact-icon { width: 32px; height: 32px; background: rgba(201,168,76,0.1); border-radius: 2px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .contact-icon svg { width: 14px; height: 14px; stroke: var(--accent); fill: none; stroke-width: 1.5; }
+    .contact-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 3px; }
+    .contact-value { font-size: 13px; color: var(--text); word-break: break-all; }
+    .contact-form { background: var(--bg2); border: 0.5px solid var(--border); border-radius: 2px; padding: 1.8rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+    input, textarea { background: var(--bg3); border: 0.5px solid rgba(201,168,76,0.2); color: var(--text); padding: 10px 14px; font-family: 'DM Sans', sans-serif; font-size: 14px; border-radius: 2px; outline: none; transition: border-color 0.2s; width: 100%; }
+    input:focus, textarea:focus { border-color: var(--accent); }
+    textarea { resize: vertical; min-height: 100px; }
+    .submit-btn { width: 100%; padding: 12px; background: var(--accent); color: #0b0e1a; border: none; border-radius: 2px; font-size: 13px; font-weight: 500; font-family: 'DM Sans', sans-serif; letter-spacing: 0.07em; text-transform: uppercase; cursor: pointer; transition: background 0.2s; }
+    .submit-btn:hover { background: var(--accent2); }
+    footer { border-top: 0.5px solid var(--border); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .footer-name { font-family: 'Playfair Display', serif; color: var(--accent); font-size: 15px; }
+    .footer-copy { font-size: 12px; color: var(--muted); }
+    @media (max-width: 600px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-avatar { display: none; }
+      .about-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .stats-bar { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="site-wrapper">
+  <nav>
+    <div class="nav-logo">A.H. Nadim</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="hero">
+    <div>
+      <div class="hero-tag">Available for Opportunities</div>
+      <h1>Abrarul Haque<br><span>Nadim</span></h1>
+      <p class="hero-subtitle">Sales & Business Professional with experience in pharmaceutical promotion, retail management, and client relationship management across Dhaka.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-primary">Get In Touch</a>
+        <a href="#experience" class="btn-outline">View Experience</a>
+      </div>
+    </div>
+    <div class="hero-avatar">
+      <div class="avatar-initials">AHN</div>
+      <div class="avatar-sub">DHAKA, BD</div>
+    </div>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat-item"><span class="stat-num">1.4</span><span class="stat-label">Years Experience</span></div>
+    <div class="stat-item"><span class="stat-num">3</span><span class="stat-label">Roles Completed</span></div>
+    <div class="stat-item"><span class="stat-num">360h</span><span class="stat-label">IT Training</span></div>
+  </div>
+
+  <section id="about">
+    <div class="section-header"><span class="section-num">01</span><h2>About Me</h2><div class="section-line"></div></div>
+    <div class="about-grid">
+      <div class="about-card"><div class="about-card-label">Full Name</div><div class="about-card-value">Abrarul Haque Nadim</div></div>
+      <div class="about-card"><div class="about-card-label">Date of Birth</div><div class="about-card-value">5th January, 2002</div></div>
+      <div class="about-card"><div class="about-card-label">Nationality</div><div class="about-card-value">Bangladeshi</div></div>
+      <div class="about-card"><div class="about-card-label">Languages</div><div class="about-card-value">Bangla &amp; English</div></div>
+      <div class="about-card"><div class="about-card-label">Location</div><div class="about-card-value">West Matuail, Jatrabare, Dhaka-1362</div></div>
+      <div class="about-card"><div class="about-card-label">Religion</div><div class="about-card-value">Islam</div></div>
+      <div class="about-bio">A driven and adaptable professional with hands-on experience in sales, pharmaceutical promotion, and retail business management. I have co-owned and operated a fashion outlet, served customers in pharmaceutical retail, and promoted medical products to healthcare professionals — demonstrating versatility and a strong work ethic across diverse industries.</div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="section-header"><span class="section-num">02</span><h2>Work Experience</h2><div class="section-line"></div></div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-meta"><div class="timeline-title">Manager &amp; Co-owner (50% Partner)</div><div class="timeline-duration">6 Months</div></div>
+          <div class="timeline-org">D Plus Fashion</div>
+          <div class="timeline-loc">Boket Math, West Matuail, Jatrabare, Dhaka-1236</div>
+          <div class="timeline-desc">Managed day-to-day business operations as a co-owner and manager of a fashion retail outlet.</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-meta"><div class="timeline-title">Sales Officer</div><div class="timeline-duration">6 Months</div></div>
+          <div class="timeline-org">Aziz Pharma</div>
+          <div class="timeline-loc">Mitali Supper Market, Gobindapur, Shanir Akhra, Dhaka-1236</div>
+          <div class="timeline-desc"><ul><li>Assisted customers in selecting prescribed and OTC medicines at a retail pharmacy.</li><li>Managed store inventory and handled daily sales transactions.</li><li>Maintained a clean and organised pharmacy environment.</li></ul></div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-meta"><div class="timeline-title">Medical Promotion Officer</div><div class="timeline-duration">4 Months</div></div>
+          <div class="timeline-org">Pharma Cure BD</div>
+          <div class="timeline-loc">Meher Tower, Dutta Road, Shahabag, Dhaka-1205</div>
+          <div class="timeline-desc">Promoted pharmaceutical products to medical professionals and managed client relationships.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="section-header"><span class="section-num">03</span><h2>Education</h2><div class="section-line"></div></div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-meta"><div class="timeline-title">HSC — Higher Secondary Certificate</div><div class="timeline-duration">GPA 3.58</div></div>
+          <div class="timeline-org">Donia University College — 2021</div>
+          <div class="timeline-desc">Group: Commerce</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-meta"><div class="timeline-title">SSC — Secondary School Certificate</div><div class="timeline-duration">GPA 2.78</div></div>
+          <div class="timeline-org">Shekhdi Abdullah Mollah School — 2019</div>
+          <div class="timeline-desc">Group: Commerce</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-meta"><div class="timeline-title">JSC — Junior School Certificate</div><div class="timeline-duration">GPA 3.70</div></div>
+          <div class="timeline-org">Iqra Model School &amp; College — 2015</div>
+          <div class="timeline-desc">General Education</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background: #e8c97a;"></div>
+        <div class="timeline-card" style="border-color: rgba(201,168,76,0.35);">
+          <div class="timeline-meta"><div class="timeline-title">Computer Office Application Course</div><div class="timeline-duration">Grade: A</div></div>
+          <div class="timeline-org">National Youth &amp; Technical Training Center — Jan–Jun 2021</div>
+          <div class="timeline-desc">360-hour professional training in computer office applications.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="section-header"><span class="section-num">04</span><h2>Skills &amp; Competencies</h2><div class="section-line"></div></div>
+    <div class="skills-grid">
+      <div class="skill-item"><div class="skill-dot"></div>Sales &amp; Customer Service</div>
+      <div class="skill-item"><div class="skill-dot"></div>Pharmaceutical Retail</div>
+      <div class="skill-item"><div class="skill-dot"></div>Business Management</div>
+      <div class="skill-item"><div class="skill-dot"></div>Inventory Management</div>
+      <div class="skill-item"><div class="skill-dot"></div>Medical Promotion</div>
+      <div class="skill-item"><div class="skill-dot"></div>Client Relationship Mgmt</div>
+      <div class="skill-item"><div class="skill-dot"></div>MS Office Applications</div>
+      <div class="skill-item"><div class="skill-dot"></div>Retail Operations</div>
+      <div class="skill-item"><div class="skill-dot"></div>Bangla (Native)</div>
+      <div class="skill-item"><div class="skill-dot"></div>English (Professional)</div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="section-header"><span class="section-num">05</span><h2>Contact</h2><div class="section-line"></div></div>
+    <div class="contact-grid">
+      <div class="contact-item">
+        <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 1h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg></div>
+        <div><div class="contact-label">Phone</div><div class="contact-value">01671731642</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+        <div><div class="contact-label">Email</div><div class="contact-value">ahnadim902@gmail.com</div></div>
+      </div>
+      <div class="contact-item" style="grid-column: 1 / -1;">
+        <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div><div class="contact-label">Address</div><div class="contact-value">House 377/6, Shopon Mridha Lane, West Matuail, P.O. Donia, Jatrabare, Dhaka-1362, Bangladesh</div></div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-group"><label>Your Name</label><input type="text" placeholder="Full name"></div>
+        <div class="form-group"><label>Your Email</label><input type="email" placeholder="email@example.com"></div>
+      </div>
+      <div class="form-group"><label>Subject</label><input type="text" placeholder="How can I help?"></div>
+      <div class="form-group"><label>Message</label><textarea placeholder="Write your message here..."></textarea></div>
+      <button class="submit-btn">Send Message</button>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-name">Abrarul Haque Nadim</div>
+    <div class="footer-copy">Dhaka, Bangladesh — 2025</div>
+  </footer>
+</div>
+</body>
+</html>
